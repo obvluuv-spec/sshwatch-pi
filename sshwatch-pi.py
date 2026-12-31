@@ -2,11 +2,31 @@ import re
 import subprocess
 import time
 import requests
+import sys
 
 WINDOW = 600
 MAX_PER_IP = 3
 MAX_TOTAL = 20
 COOLDOWN = 600
+
+BANNER = r"""
+ ____ ____  _   ___        ___  _____ ____ _   _
+/ ___/ ___|| | | \ \      / / \|_   _/ ___| | | |
+\___ \___ \| |_| |\ \ /\ / / _ \ | || |   | |_| |
+ ___) |__) |  _  | \ V  V / ___ \| || |___|  _  |
+|____/____/|_| |_|  \_/\_/_/   \_\_| \____|_| |_|
+"""
+
+CYAN, GRAY, RESET = "\033[36m", "\033[90m", "\033[0m"
+
+
+def banner():
+    print(f"{CYAN}{BANNER}{RESET}", end="")
+    print(f"{GRAY}{'by obvLuuv'.rjust(49)}{RESET}\n")
+
+
+if sys.stdout.isatty():
+    banner()
 
 with open(".env") as file:
     URL = file.read().strip()
